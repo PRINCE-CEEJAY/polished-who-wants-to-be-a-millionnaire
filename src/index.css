@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Who Wants to Be a Millionaire Theme - Deep blue/purple dramatic lighting */
+  --background: oklch(0.08 0.02 260);
+  --foreground: oklch(0.98 0.01 260);
+  --card: oklch(0.12 0.025 260);
+  --card-foreground: oklch(0.98 0.01 260);
+  --popover: oklch(0.12 0.025 260);
+  --popover-foreground: oklch(0.98 0.01 260);
+  --primary: oklch(0.65 0.18 260);
+  --primary-foreground: oklch(0.98 0.01 260);
+  --secondary: oklch(0.25 0.05 260);
+  --secondary-foreground: oklch(0.98 0.01 260);
+  --muted: oklch(0.18 0.03 260);
+  --muted-foreground: oklch(0.65 0.02 260);
+  --accent: oklch(0.75 0.2 45);
+  --accent-foreground: oklch(0.15 0.02 45);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 25);
+  --border: oklch(0.35 0.08 260);
+  --input: oklch(0.2 0.04 260);
+  --ring: oklch(0.65 0.18 260);
+  --chart-1: oklch(0.65 0.18 260);
+  --chart-2: oklch(0.75 0.2 45);
+  --chart-3: oklch(0.6 0.2 145);
+  --chart-4: oklch(0.7 0.18 180);
+  --chart-5: oklch(0.65 0.22 25);
+  --radius: 0.5rem;
+  
+  /* Millionaire specific colors */
+  --millionaire-blue: oklch(0.45 0.18 260);
+  --millionaire-dark-blue: oklch(0.15 0.08 260);
+  --millionaire-gold: oklch(0.75 0.16 85);
+  --millionaire-orange: oklch(0.7 0.18 55);
+  --millionaire-green: oklch(0.6 0.2 145);
+  --millionaire-glow: oklch(0.55 0.2 260);
+}
+
+@theme inline {
+  --font-sans: 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --font-display: 'Oswald', 'Impact', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-millionaire-blue: var(--millionaire-blue);
+  --color-millionaire-dark-blue: var(--millionaire-dark-blue);
+  --color-millionaire-gold: var(--millionaire-gold);
+  --color-millionaire-orange: var(--millionaire-orange);
+  --color-millionaire-green: var(--millionaire-green);
+  --color-millionaire-glow: var(--millionaire-glow);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: radial-gradient(ellipse at center, var(--millionaire-dark-blue) 0%, var(--background) 70%);
+    min-height: 100vh;
+  }
+  html {
+    @apply bg-background;
+  }
+}
+
+/* Millionaire diamond/hexagon button shape */
+.answer-button {
+  clip-path: polygon(4% 50%, 12% 0%, 88% 0%, 96% 50%, 88% 100%, 12% 100%);
+  transition: all 0.3s ease;
+}
+
+.answer-button:hover {
+  transform: scale(1.02);
+  filter: brightness(1.2);
+}
+
+/* Question box shape */
+.question-box {
+  clip-path: polygon(3% 50%, 8% 0%, 92% 0%, 97% 50%, 92% 100%, 8% 100%);
+}
+
+/* Prize ladder item */
+.prize-item {
+  clip-path: polygon(5% 50%, 10% 0%, 90% 0%, 95% 50%, 90% 100%, 10% 100%);
+}
+
+/* Lifeline button */
+.lifeline-btn {
+  clip-path: polygon(15% 0%, 85% 0%, 100% 50%, 85% 100%, 15% 100%, 0% 50%);
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 20px var(--millionaire-glow), 0 0 40px var(--millionaire-glow), inset 0 0 20px rgba(100, 150, 255, 0.1);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px var(--millionaire-gold), 0 0 40px var(--millionaire-gold);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px var(--millionaire-green), 0 0 40px var(--millionaire-green);
+}
+
+.glow-orange {
+  box-shadow: 0 0 20px var(--millionaire-orange), 0 0 40px var(--millionaire-orange);
+}
+
+/* Pulse animation for correct/wrong answers */
+@keyframes pulse-correct {
+  0%, 100% { background-color: oklch(0.5 0.2 145); }
+  50% { background-color: oklch(0.6 0.25 145); }
+}
+
+@keyframes pulse-wrong {
+  0%, 100% { background-color: oklch(0.5 0.22 25); }
+  50% { background-color: oklch(0.6 0.27 25); }
+}
+
+@keyframes pulse-selected {
+  0%, 100% { background-color: oklch(0.65 0.18 55); }
+  50% { background-color: oklch(0.75 0.22 55); }
+}
+
+.animate-correct {
+  animation: pulse-correct 0.5s ease-in-out infinite;
+}
+
+.animate-wrong {
+  animation: pulse-wrong 0.5s ease-in-out infinite;
+}
+
+.animate-selected {
+  animation: pulse-selected 0.5s ease-in-out infinite;
+}
+
+/* Spotlight effect */
+.spotlight {
+  background: radial-gradient(ellipse at 50% 30%, rgba(100, 150, 255, 0.15) 0%, transparent 50%);
+}
+
+/* Text gradient for title */
+.text-gradient-gold {
+  background: linear-gradient(180deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
